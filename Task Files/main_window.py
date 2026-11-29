@@ -1,7 +1,7 @@
 """Main visual interface for the heat transfer simulation."""
 
 from __future__ import annotations
-
+from About_me import AboutWindow
 import sys
 from pathlib import Path
 
@@ -46,6 +46,7 @@ class MainWindow(QMainWindow):
 
         (
             self.body1_group,
+            self.body1_visual,
             self.body1_mass_input,
             self.body1_specific_heat_input,
             self.body1_temperature_slider,
@@ -53,6 +54,7 @@ class MainWindow(QMainWindow):
         ) = self._create_body_panel("Body 1", "bodyOne", "01")
         (
             self.body2_group,
+            self.body2_visual,
             self.body2_mass_input,
             self.body2_specific_heat_input,
             self.body2_temperature_slider,
@@ -238,7 +240,7 @@ class MainWindow(QMainWindow):
         fields_layout.addWidget(specific_heat_input, 1, 1)
         layout.addLayout(fields_layout)
 
-        return group, mass_input, specific_heat_input, temperature_slider, temperature_value
+        return group,body_visual, mass_input, specific_heat_input, temperature_slider, temperature_value 
 
     def _create_positive_input(
         self, suffix: str, initial_value: float, maximum: float
