@@ -5,8 +5,8 @@ from graph_window import GraphWindow
 from About_me import AboutWindow
 import sys
 from pathlib import Path
-
-from PySide6.QtCore import Qt
+from Body import Body
+from PySide6.QtCore import Qt,QTimer
 from PySide6.QtWidgets import (
     QApplication,
     QDoubleSpinBox,
@@ -38,6 +38,16 @@ class MainWindow(QMainWindow):
         self.graph_window = None
         self.about_button.clicked.connect(self.open_about_window)
         self.graphs_button.clicked.connect(self.open_graph_window)
+        self.body1 = None
+        self.body2 = None
+        self.dt = 0.1
+        self.timer = QTimer(self)
+        self.timer.timeout.connect(self._simulation_step)
+        self.start_stop_button.toggled.connect(self._toggle_simulation)
+        self.current_time = 0.0
+        self.time_history = []
+        self.body1_temp_history = []
+        self.body2_temp_history = []
 
     def _create_widgets(self) -> None:
         self.header_title = QLabel("Heat Transfer Simulation")
@@ -218,13 +228,13 @@ class MainWindow(QMainWindow):
 
         temperature_slider = QSlider(Qt.Orientation.Horizontal)
         temperature_slider.setObjectName(f"{visual_object_name}TemperatureSlider")
-        temperature_slider.setRange(0, 500)
+        temperature_slider.setRange(0, 200)
         temperature_slider.setValue(20)
         temperature_slider.setTickPosition(QSlider.TickPosition.TicksBelow)
         temperature_slider.setTickInterval(50)
         temperature_slider.setAccessibleName(f"{title} temperature")
         temperature_slider.valueChanged.connect(
-            lambda value, label=temperature_value: label.setText(f"{value} °C")
+            lambda value: self._update_body_display(body_visual, temperature_value, value)
         )
         layout.addWidget(temperature_slider)
 
@@ -246,6 +256,10 @@ class MainWindow(QMainWindow):
         layout.addLayout(fields_layout)
 
         return group,body_visual, mass_input, specific_heat_input, temperature_slider, temperature_value 
+    def _update_body_display(self, body_visual: QFrame, temp_label: QLabel, temp: float) -> None:
+        temp_label.setText(f"{temp:.1f} °C")
+        red = max(0, min(255, int((temp / 200) * 255)))
+        body_visual.setStyleSheet(f"background-color: rgb({red}, 0, 0);")
 
     def _create_positive_input(
         self, suffix: str, initial_value: float, maximum: float
@@ -264,13 +278,45 @@ class MainWindow(QMainWindow):
         self.about_window.show()
         self.about_window.raise_()
         self.about_window.activateWindow()
-
     def open_graph_window(self) -> None:
         if self.graph_window is None:
             self.graph_window = GraphWindow(self)
         self.graph_window.show()
         self.graph_window.raise_()
         self.graph_window.activateWindow()
+
+    def _toggle_simulation(self, running: bool) -> None:
+        if running:
+            self.current_time = 0.0
+            self.time_history = [0.0]
+            self.body1_temp_history = [self.body1.temperature]
+            self.body2_temp_history = [self.body2.temperature]
+            self.body1 = Body(
+                self.body1_mass_input.value(),
+                self.body1_specific_heat_input.value(),
+                self.body1_temperature_slider.value(),
+            )
+            self.body2 = Body(
+                self.body2_mass_input.value(),
+                self.body2_specific_heat_input.value(),
+                self.body2_temperature_slider.value(),
+            )
+            self.start_stop_button.setText("Stop")
+            self.timer.start(int(self.dt * 1000))
+        else:
+            self.timer.stop()
+            self.start_stop_button.setText("Start")
+    
+    def _simulation_step(self) -> None:
+        sigma = self.thermal_conductivity_input.value()
+        i1 = sigma * (self.body2.temperature - self.body1.temperature)
+        i2 = sigma * (self.body1.temperature - self.body2.temperature)
+        dq1 = i1 * self.dt
+        dq2 = i2 * self.dt
+        t1 = self.body1.add_heat(dq1)
+        t2 = self.body2.add_heat(dq2)
+        self._update_body_display(self.body1_visual, self.body1_temperature_value, t1)
+        self._update_body_display(self.body2_visual, self.body2_temperature_value, t2)
 
 
 def main() -> None:
@@ -285,7 +331,5 @@ def main() -> None:
     window = MainWindow()
     window.show()
     sys.exit(app.exec())
-
-
 if __name__ == "__main__":
     main()
