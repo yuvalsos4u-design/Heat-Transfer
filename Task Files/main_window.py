@@ -308,6 +308,10 @@ class MainWindow(QMainWindow):
             self.start_stop_button.setText("Start")
     
     def _simulation_step(self) -> None:
+        self.current_time = 0.0
+        self.time_history = [0.0]
+        self.body1_temp_history = [self.body1.temperature]
+        self.body2_temp_history = [self.body2.temperature]
         sigma = self.thermal_conductivity_input.value()
         i1 = sigma * (self.body2.temperature - self.body1.temperature)
         i2 = sigma * (self.body1.temperature - self.body2.temperature)
