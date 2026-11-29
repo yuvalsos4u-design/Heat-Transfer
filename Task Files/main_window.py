@@ -34,6 +34,16 @@ class MainWindow(QMainWindow):
 
         self._create_widgets()
         self._create_layout()
+        self._update_body_display(
+            self.body1_visual,
+            self.body1_temperature_value,
+            self.body1_temperature_slider.value(),
+        )
+        self._update_body_display(
+            self.body2_visual,
+            self.body2_temperature_value,
+            self.body2_temperature_slider.value(),
+        )
         self.about_window = None
         self.graph_window = None
         self.about_button.clicked.connect(self.open_about_window)
@@ -66,7 +76,7 @@ class MainWindow(QMainWindow):
             self.body1_specific_heat_input,
             self.body1_temperature_slider,
             self.body1_temperature_value,
-        ) = self._create_body_panel("Body 1", "bodyOne", "01")
+        ) = self._create_body_panel("Body 1", "bodyOne", "01", 200)
         (
             self.body2_group,
             self.body2_visual,
@@ -74,7 +84,7 @@ class MainWindow(QMainWindow):
             self.body2_specific_heat_input,
             self.body2_temperature_slider,
             self.body2_temperature_value,
-        ) = self._create_body_panel("Body 2", "bodyTwo", "02")
+        ) = self._create_body_panel("Body 2", "bodyTwo", "02", 20)
 
         self.bridge_group = QGroupBox("Connection")
         self.bridge_group.setObjectName("bridgeGroup")
@@ -93,13 +103,11 @@ class MainWindow(QMainWindow):
         self.bridge_right_label.setObjectName("bridgeEndpoint")
 
         self.thermal_conductivity_input = self._create_positive_input(
-            " W/(m·°C)", 401.0, 100000.0
+            " W/°C", 401.0, 100000.0
         )
-        self.contact_area_input = self._create_positive_input(" m²", 0.01, 10000.0)
-        self.transfer_length_input = self._create_positive_input(" m", 0.1, 10000.0)
         self.thermal_conductivity_label = QLabel("Thermal conductivity")
-        self.contact_area_label = QLabel("Area")
-        self.transfer_length_label = QLabel("Length")
+        self.thermal_conductivity_label.setObjectName("fieldLabel")
+        self.thermal_conductivity_input.setAlignment(Qt.AlignmentFlag.AlignCenter)
 
         self.footer_status = QLabel("Ready to configure")
         self.footer_status.setObjectName("footerStatus")
@@ -171,18 +179,18 @@ class MainWindow(QMainWindow):
 
         parameters_layout = QGridLayout()
         parameters_layout.setVerticalSpacing(9)
-        parameters_layout.addWidget(self.thermal_conductivity_label, 0, 0)
-        parameters_layout.addWidget(self.thermal_conductivity_input, 1, 0)
-        parameters_layout.addWidget(self.contact_area_label, 2, 0)
-        parameters_layout.addWidget(self.contact_area_input, 3, 0)
-        parameters_layout.addWidget(self.transfer_length_label, 4, 0)
-        parameters_layout.addWidget(self.transfer_length_input, 5, 0)
-        for label in (
+        parameters_layout.addWidget(
             self.thermal_conductivity_label,
-            self.contact_area_label,
-            self.transfer_length_label,
-        ):
-            label.setObjectName("fieldLabel")
+            0,
+            0,
+            alignment=Qt.AlignmentFlag.AlignHCenter,
+        )
+        parameters_layout.addWidget(
+            self.thermal_conductivity_input,
+            1,
+            0,
+            alignment=Qt.AlignmentFlag.AlignHCenter,
+        )
         layout.addLayout(parameters_layout)
         layout.addStretch(1)
 
@@ -191,6 +199,7 @@ class MainWindow(QMainWindow):
         title: str,
         visual_object_name: str,
         body_number: str,
+        initial_temperature: int,
     ) -> tuple[QGroupBox, QFrame, QDoubleSpinBox, QDoubleSpinBox, QSlider, QLabel]:
         group = QGroupBox(title)
         group.setObjectName("bodyGroup")
@@ -219,7 +228,7 @@ class MainWindow(QMainWindow):
         temperature_header = QHBoxLayout()
         temperature_title = QLabel("Temperature")
         temperature_title.setObjectName("fieldTitle")
-        temperature_value = QLabel("20 °C")
+        temperature_value = QLabel(f"{initial_temperature} °C")
         temperature_value.setObjectName("temperatureValue")
         temperature_header.addWidget(temperature_title)
         temperature_header.addStretch(1)
@@ -229,7 +238,7 @@ class MainWindow(QMainWindow):
         temperature_slider = QSlider(Qt.Orientation.Horizontal)
         temperature_slider.setObjectName(f"{visual_object_name}TemperatureSlider")
         temperature_slider.setRange(0, 200)
-        temperature_slider.setValue(20)
+        temperature_slider.setValue(initial_temperature)
         temperature_slider.setTickPosition(QSlider.TickPosition.TicksBelow)
         temperature_slider.setTickInterval(50)
         temperature_slider.setAccessibleName(f"{title} temperature")
