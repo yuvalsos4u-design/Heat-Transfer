@@ -1,0 +1,247 @@
+/* Shared application palette and widget styling for all Heat Transfer windows. */
+QMainWindow,
+QWidget#centralWidget {
+    background-color: #111820;
+    color: #e8eef4;
+    font-family: "Segoe UI", "Arial", sans-serif;
+    font-size: 13px;
+}
+
+QLabel {
+    background: transparent;
+}
+
+QLabel#headerTitle {
+    color: #f3f7fa;
+    font-size: 25px;
+    font-weight: 700;
+}
+
+QLabel#headerSubtitle,
+QLabel#mutedLabel {
+    color: #91a0ad;
+    font-size: 13px;
+}
+
+QLabel#headerBadge {
+    color: #8edac1;
+    background-color: #1b302e;
+    border: 1px solid #2b514a;
+    border-radius: 12px;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    padding: 7px 12px;
+}
+
+QFrame#separator {
+    color: #28333d;
+    max-height: 1px;
+}
+
+QGroupBox {
+    color: #dce5ec;
+    background-color: #18212a;
+    border: 1px solid #2a3743;
+    border-radius: 12px;
+    margin-top: 13px;
+    padding-top: 9px;
+    font-size: 14px;
+    font-weight: 650;
+}
+
+QGroupBox::title {
+    subcontrol-origin: margin;
+    left: 16px;
+    padding: 0 7px;
+}
+
+QLabel#bodyIdentifier {
+    color: #8d9ba7;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.4px;
+}
+
+QFrame#bodyOne,
+QFrame#bodyTwo {
+    border: 1px solid #34424e;
+    border-radius: 10px;
+}
+
+QFrame#bodyOne {
+    background-color: #493328;
+    border-color: #76503b;
+}
+
+QFrame#bodyTwo {
+    background-color: #263d4b;
+    border-color: #3b6278;
+}
+
+QLabel#bodyVisualTitle {
+    color: #fff5eb;
+    font-size: 22px;
+    font-weight: 750;
+    letter-spacing: 1px;
+}
+
+QLabel#bodyVisualHint {
+    color: #dfc7b5;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+}
+
+QFrame#bodyTwo QLabel#bodyVisualHint {
+    color: #b7d0de;
+}
+
+QLabel#fieldTitle {
+    color: #cbd6df;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+QLabel#temperatureValue {
+    color: #f1f6fa;
+    background-color: #202c36;
+    border: 1px solid #344451;
+    border-radius: 7px;
+    font-size: 13px;
+    font-weight: 700;
+    padding: 5px 10px;
+    min-width: 62px;
+}
+
+QLabel#fieldLabel {
+    color: #91a0ad;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+QSlider::groove:horizontal {
+    background-color: #303d48;
+    height: 6px;
+    border-radius: 3px;
+}
+
+QSlider::sub-page:horizontal {
+    background-color: #68b7a3;
+    border-radius: 3px;
+}
+
+QSlider::handle:horizontal {
+    background-color: #eaf5f1;
+    border: 2px solid #68b7a3;
+    width: 15px;
+    height: 15px;
+    margin: -6px 0;
+    border-radius: 8px;
+}
+
+QSlider::handle:horizontal:hover {
+    background-color: #ffffff;
+}
+
+QDoubleSpinBox {
+    color: #e8eef4;
+    background-color: #111a22;
+    border: 1px solid #34424e;
+    border-radius: 7px;
+    min-height: 20px;
+    padding: 7px 8px;
+    selection-background-color: #397f70;
+}
+
+QDoubleSpinBox:focus {
+    border-color: #68b7a3;
+}
+
+QDoubleSpinBox::up-button,
+QDoubleSpinBox::down-button {
+    width: 16px;
+    border: none;
+    background: transparent;
+}
+
+QGroupBox#bridgeGroup {
+    background-color: #151e26;
+}
+
+QLabel#bridgeTitle {
+    color: #edf3f7;
+    font-size: 16px;
+    font-weight: 700;
+}
+
+QFrame#bridgeVisual {
+    background-color: #1e2a33;
+    border: 1px solid #34434e;
+    border-radius: 9px;
+    min-height: 76px;
+}
+
+QLabel#bridgeArrow {
+    color: #80cbb6;
+    font-size: 27px;
+    font-weight: 600;
+}
+
+QLabel#bridgeEndpoint {
+    color: #a9bac5;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+QLabel#footerStatus {
+    color: #91a0ad;
+    font-size: 12px;
+}
+
+QPushButton {
+    color: #e7eef3;
+    background-color: #26343e;
+    border: 1px solid #3b4c58;
+    border-radius: 8px;
+    min-height: 20px;
+    padding: 9px 16px;
+    font-size: 12px;
+    font-weight: 650;
+}
+
+QPushButton:hover {
+    background-color: #30424e;
+    border-color: #587080;
+}
+
+QPushButton:pressed {
+    background-color: #1d2a33;
+}
+
+QPushButton#startButton {
+    color: #10251f;
+    background-color: #85d6bd;
+    border-color: #85d6bd;
+    min-width: 118px;
+}
+
+QPushButton#startButton:hover {
+    background-color: #9ce4cd;
+    border-color: #9ce4cd;
+}
+
+QPushButton#startButton:checked {
+    color: #fff0ed;
+    background-color: #a64e49;
+    border-color: #cb716a;
+}
+
+QPushButton#startButton:checked:hover {
+    background-color: #bb5c56;
+}
+
+QPushButton#secondaryButton {
+    min-width: 68px;
+}
