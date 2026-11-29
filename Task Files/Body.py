@@ -1,10 +1,10 @@
 class Body:
     def __init__(self,mass, heat_capacity, temperature):
-        if mass < 0:
+        if mass <= 0:
             raise ValueError("Mass must be greater than zero.")
-        if heat_capacity < 0:
+        if heat_capacity <= 0:
             raise ValueError("Heat capacity must be greater than zero.")
-        if temperature <= 0:
+        if temperature < 0:
             raise ValueError("Temperature must be greater than zero.")
         self.mass = mass
         self.heat_capacity = heat_capacity
@@ -12,7 +12,7 @@ class Body:
 
     def add_heat(self, heat):
         delta_T = heat /(self.mass *self.heat_capacity)
-        self.temperatureq += delta_T
+        self.temperature += delta_T
         return self.temperature
 
 

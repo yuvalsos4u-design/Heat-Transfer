@@ -1,6 +1,7 @@
 """Main visual interface for the heat transfer simulation."""
 
 from __future__ import annotations
+from graph_window import GraphWindow
 from About_me import AboutWindow
 import sys
 from pathlib import Path
@@ -33,6 +34,10 @@ class MainWindow(QMainWindow):
 
         self._create_widgets()
         self._create_layout()
+        self.about_window = None
+        self.graph_window = None
+        self.about_button.clicked.connect(self.open_about_window)
+        self.graphs_button.clicked.connect(self.open_graph_window)
 
     def _create_widgets(self) -> None:
         self.header_title = QLabel("Heat Transfer Simulation")
@@ -176,7 +181,7 @@ class MainWindow(QMainWindow):
         title: str,
         visual_object_name: str,
         body_number: str,
-    ) -> tuple[QGroupBox, QDoubleSpinBox, QDoubleSpinBox, QSlider, QLabel]:
+    ) -> tuple[QGroupBox, QFrame, QDoubleSpinBox, QDoubleSpinBox, QSlider, QLabel]:
         group = QGroupBox(title)
         group.setObjectName("bodyGroup")
         layout = QVBoxLayout(group)
@@ -253,6 +258,19 @@ class MainWindow(QMainWindow):
         input_box.setSuffix(suffix)
         input_box.setKeyboardTracking(False)
         return input_box
+    def open_about_window(self) -> None:
+        if self.about_window is None:
+            self.about_window = AboutWindow()
+        self.about_window.show()
+        self.about_window.raise_()
+        self.about_window.activateWindow()
+
+    def open_graph_window(self) -> None:
+        if self.graph_window is None:
+            self.graph_window = GraphWindow(self)
+        self.graph_window.show()
+        self.graph_window.raise_()
+        self.graph_window.activateWindow()
 
 
 def main() -> None:

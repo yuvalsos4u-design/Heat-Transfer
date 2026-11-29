@@ -9,7 +9,7 @@ class AboutWindow(QWidget):
         self.setWindowTitle('About Me')
         self.setGeometry(100, 100, 340, 490)
 
-        self.my_name = QLabel('the name is yuval benbenishti\n I am the maker of this software\n mail: yuvalbenbenishti@email.com', self)
+        self.my_name = QLabel('the name is yuval benbenishti\n I am the maker of this software\n mail: yuvalsos4u@gmail.com', self)
         self.my_name.setGeometry(20, 20, 300, 60)
 
         image_path = Path(__file__).with_name('techmarine.jpeg')
@@ -19,7 +19,7 @@ class AboutWindow(QWidget):
         self.linkedin = QLabel('<a href="https://www.linkedin.com/in/yuval-benbenishti-394b06351/">My LinkedIn Profile</a>', self)
         self.linkedin.setGeometry(20, 400, 300, 30)
         self.linkedin.setOpenExternalLinks(True)
-        self.github = QLabel('<a href="https://github.com/yuvalsos4u-design/Heat-Transfer/tree/5539faa439fd2f7652f58cdd4be85068e3a81b67">GitHub Repository</a>', self)
+        self.github = QLabel('<a href="https://github.com/yuvalsos4u-design/Heat-Transfer">GitHub Repository</a>', self)
         self.github.setGeometry(20, 435, 300, 30)
         self.github.setOpenExternalLinks(True)
         self.my_picture.setPixmap(image)
