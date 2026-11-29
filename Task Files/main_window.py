@@ -287,10 +287,6 @@ class MainWindow(QMainWindow):
 
     def _toggle_simulation(self, running: bool) -> None:
         if running:
-            self.current_time = 0.0
-            self.time_history = [0.0]
-            self.body1_temp_history = [self.body1.temperature]
-            self.body2_temp_history = [self.body2.temperature]
             self.body1 = Body(
                 self.body1_mass_input.value(),
                 self.body1_specific_heat_input.value(),
@@ -301,17 +297,18 @@ class MainWindow(QMainWindow):
                 self.body2_specific_heat_input.value(),
                 self.body2_temperature_slider.value(),
             )
+            self.current_time = 0.0
+            self.time_history = [0.0]
+            self.body1_temp_history = [self.body1.temperature]
+            self.body2_temp_history = [self.body2.temperature]
             self.start_stop_button.setText("Stop")
             self.timer.start(int(self.dt * 1000))
         else:
             self.timer.stop()
             self.start_stop_button.setText("Start")
     
+    
     def _simulation_step(self) -> None:
-        self.current_time = 0.0
-        self.time_history = [0.0]
-        self.body1_temp_history = [self.body1.temperature]
-        self.body2_temp_history = [self.body2.temperature]
         sigma = self.thermal_conductivity_input.value()
         i1 = sigma * (self.body2.temperature - self.body1.temperature)
         i2 = sigma * (self.body1.temperature - self.body2.temperature)
@@ -319,6 +316,10 @@ class MainWindow(QMainWindow):
         dq2 = i2 * self.dt
         t1 = self.body1.add_heat(dq1)
         t2 = self.body2.add_heat(dq2)
+        self.current_time += self.dt
+        self.time_history.append(round(self.current_time, 3))
+        self.body1_temp_history.append(t1)
+        self.body2_temp_history.append(t2)
         self._update_body_display(self.body1_visual, self.body1_temperature_value, t1)
         self._update_body_display(self.body2_visual, self.body2_temperature_value, t2)
 
